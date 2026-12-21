@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0c;
+  --surface: #121215;
+  --card: #16161a;
+  --dock: #1e1e23;
+  --accent: #f5a665;
+  --secondary: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: #f4f4f5;
+}
+
+body {
+  background-color: var(--bg);
+  color: #f4f4f5;
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(245, 166, 101, 0.28);
+  color: #ffffff;
+}
+
+/* Subtle studio grid backdrop */
+.studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth entrance animations for every pageview */
+@keyframes nebulaFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nebulaPageIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-reveal-up {
+  opacity: 0;
+  animation: nebulaFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-page-in {
+  animation: nebulaPageIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-up,
+  .animate-page-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
